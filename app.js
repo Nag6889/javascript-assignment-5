@@ -1,65 +1,103 @@
-// ======================================
-// Task 1: Student Management System
-// ======================================
+// =====================================
+// Task 1: Variable Practice
+// =====================================
 
-let students = [
-    { id: 1, name: "Rahul", department: "CSE", mark: 95 },
-    { id: 2, name: "Kavin", department: "ECE", mark: 82 },
-    { id: 3, name: "John", department: "IT", mark: 76 },
-    { id: 4, name: "Madhu", department: "MECH", mark: 45 },
-    { id: 5, name: "Ravi", department: "CSE", mark: 65 }
-];
+let studentName = "Naveen";
+let studentAge = 18;
+let studentCourse = "MERN Stack";
 
-// Display all student names
-console.log("Student Names:");
-for (let student of students) {
-    console.log(student.name);
-}
+console.log(studentName);
+console.log(studentAge);
+console.log(studentCourse);
 
-// Calculate total marks
-let totalMarks = 0;
-for (let student of students) {
-    totalMarks += student.mark;
-}
-console.log("Total Marks:", totalMarks);
+// =====================================
+// Task 2: Var, Let, Const
+// =====================================
 
-// Students above 80
-console.log("Students Scored Above 80:");
-for (let student of students) {
-    if (student.mark > 80) {
-        console.log(student.name);
-    }
-}
+var company = "Stackly";
+let salary = 20000;
+const country = "India";
 
-// Display Grade
-console.log("Grades:");
-for (let student of students) {
-    let grade;
+company = "Google";
+salary = 30000;
 
-    if (student.mark >= 90) {
-        grade = "A";
-    } else if (student.mark >= 75) {
-        grade = "B";
-    } else if (student.mark >= 50) {
-        grade = "C";
-    } else {
-        grade = "Fail";
-    }
+console.log(company);
+console.log(salary);
+console.log(country);
 
-    console.log(student.name + " : " + grade);
-}
+// =====================================
+// Task 3: User Name
+// =====================================
 
-// Function to print details
-function printStudentDetails(student) {
-    console.log(
-        "ID:", student.id,
-        "Name:", student.name,
-        "Department:", student.department,
-        "Mark:", student.mark
-    );
-}
+let userName = prompt("What is your name?");
+console.log("Welcome " + userName);
 
-console.log("Student Details:");
-for (let student of students) {
-    printStudentDetails(student);
-}
+// =====================================
+// Task 4: Confirm Box
+// =====================================
+
+let knowsJavaScript = confirm("Do you know JavaScript?");
+console.log(knowsJavaScript);
+
+// =====================================
+// Task 5: Student Information
+// =====================================
+
+let name = prompt("Enter Student Name");
+let age = prompt("Enter Student Age");
+let city = prompt("Enter Student City");
+
+console.log("Name : " + name);
+console.log("Age : " + age);
+console.log("City : " + city);
+
+// =====================================
+// Task 6: Alert Message
+// =====================================
+
+let course = "JavaScript";
+
+alert("Welcome to " + course);
+
+// =====================================
+// Task 7: Document Write
+// =====================================
+
+document.writeln("Hello Student");
+document.writeln("<br>");
+document.writeln("Welcome to JavaScript");
+
+// =====================================
+// Task 8: Favorite Things
+// =====================================
+
+let favoriteFood = "Chicken Biryani";
+let favoriteColor = "Black";
+let favoriteMovie = "Leo";
+
+console.log("Food : " + favoriteFood);
+console.log("Color : " + favoriteColor);
+console.log("Movie : " + favoriteMovie);
+
+// =====================================
+// Task 9: Mini Bio Data
+// =====================================
+
+let bioName = "Naveen";
+let bioAge = 18;
+let phone = "9876543210";
+let email = "naveen@gmail.com";
+
+console.log("Name : " + bioName);
+console.log("Age : " + bioAge);
+console.log("Phone : " + phone);
+console.log("Email : " + email);
+
+// =====================================
+// Task 10: Challenge
+// =====================================
+
+let user = prompt("Enter Your Name");
+let userCourse = prompt("Enter Course");
+
+alert("Hello " + user + ", Welcome to " + userCourse + " Course");
