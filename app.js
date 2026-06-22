@@ -1,217 +1,329 @@
-// =======================================
-// Task 1: Employee Salary Management
-// =======================================
+// ======================================
+// Task 1: Age Category Finder
+// ======================================
 
-console.log("\nTask 1");
+let age = 25;
 
-let employees = [
-    { id: 1, name: "Rahul", salary: 25000 },
-    { id: 2, name: "Kavin", salary: 50000 },
-    { id: 3, name: "John", salary: 75000 }
-];
-
-let highSalaryEmployees = employees.filter(emp => emp.salary > 40000);
-console.log("Salary Above 40000:", highSalaryEmployees);
-
-let firstEmployee = employees.find(emp => emp.salary > 60000);
-console.log("First Employee Above 60000:", firstEmployee);
-
-let totalSalary = employees.reduce((sum, emp) => sum + emp.salary, 0);
-console.log("Total Salary Expense:", totalSalary);
-
-let employeeNames = employees.map(emp => emp.name);
-console.log("Employee Names:", employeeNames);
-
-// =======================================
-// Task 2: College Admission Form
-// =======================================
-
-console.log("\nTask 2");
-
-function checkAdmission(student) {
-    if (student.age >= 18 && student.percentage >= 60) {
-        return "Admission Approved";
-    }
-    return "Admission Rejected";
+if (age <= 12) {
+    console.log("Child");
+} else if (age <= 19) {
+    console.log("Teenager");
+} else if (age <= 59) {
+    console.log("Adult");
+} else {
+    console.log("Senior Citizen");
 }
 
-let student = {
-    name: "Madhu",
-    age: 20,
-    percentage: 75
-};
+// ======================================
+// Task 2: Salary Hike Calculator
+// ======================================
 
-console.log(checkAdmission(student));
+let salary = 30000;
+let newSalary;
 
-// =======================================
-// Task 3: E-Commerce Cart
-// =======================================
+if (salary < 20000) {
+    newSalary = salary + salary * 0.20;
+} else if (salary <= 50000) {
+    newSalary = salary + salary * 0.10;
+} else {
+    newSalary = salary + salary * 0.05;
+}
 
-console.log("\nTask 3");
+console.log("Old Salary:", salary);
+console.log("New Salary:", newSalary);
 
-let cart = [
-    { product: "Shoes", price: 2000, qty: 2 },
-    { product: "Watch", price: 1500, qty: 1 },
-    { product: "Bag", price: 1000, qty: 3 }
-];
+// ======================================
+// Task 3: Electricity Department
+// ======================================
 
-let totalBill = cart.reduce(
-    (sum, item) => sum + item.price * item.qty,
-    0
-);
+let units = 250;
+let bill;
 
-console.log("Total Bill:", totalBill);
+if (units <= 100) {
+    bill = units * 5;
+} else if (units <= 200) {
+    bill = units * 7;
+} else {
+    bill = units * 10;
+}
 
-let expensiveProduct = cart.reduce(
-    (max, item) => item.price > max.price ? item : max
-);
+console.log("Electricity Bill:", bill);
 
-console.log("Most Expensive Product:", expensiveProduct);
+// ======================================
+// Task 4: Simple ATM
+// ======================================
 
-let productNames = cart.map(item => item.product);
-console.log("Product Names:", productNames);
+let balance = 10000;
+let withdrawAmount = 3000;
 
-// =======================================
-// Task 4: Traffic Fine System
-// =======================================
+if (withdrawAmount <= balance) {
+    balance -= withdrawAmount;
+    console.log("Withdrawal Successful");
+    console.log("Remaining Balance:", balance);
+} else {
+    console.log("Insufficient Funds");
+}
 
-console.log("\nTask 4");
+// ======================================
+// Task 5: Login Validation
+// ======================================
 
-let signal = "red";
+let username = "admin";
+let password = "12345";
+
+if (username === "admin" && password === "12345") {
+    console.log("Login Successful");
+} else {
+    console.log("Invalid Credentials");
+}
+
+// ======================================
+// Task 6: Mobile Recharge Offer
+// ======================================
+
+let recharge = 500;
+
+if (recharge >= 499) {
+    console.log("Netflix Offer");
+} else if (recharge >= 299) {
+    console.log("2GB Extra Data");
+} else {
+    console.log("No Offer");
+}
+
+// ======================================
+// Task 7: Traffic Signal System
+// ======================================
+
+let signal = "Red";
 
 switch (signal) {
-    case "red":
-        console.log("Stop - Fine ₹1000 for violation");
+    case "Red":
+        console.log("Stop");
         break;
-
-    case "yellow":
-        console.log("Slow Down - Fine ₹500 for violation");
+    case "Yellow":
+        console.log("Ready");
         break;
-
-    case "green":
+    case "Green":
         console.log("Go");
         break;
-
     default:
         console.log("Invalid Signal");
 }
 
-// =======================================
-// Task 5: Student Result Processing
-// =======================================
+// ======================================
+// Task 8: Employee Attendance
+// ======================================
 
-console.log("\nTask 5");
+let workingDays = 30;
+let presentDays = 25;
 
-let students = [
-    { name: "A", mark: 95 },
-    { name: "B", mark: 45 },
-    { name: "C", mark: 80 },
-    { name: "D", mark: 30 }
-];
+let attendance = (presentDays / workingDays) * 100;
 
-let passedStudents = students.filter(student => student.mark >= 50);
-console.log("Passed Students:", passedStudents);
+console.log("Attendance:", attendance + "%");
 
-let failedStudents = students.filter(student => student.mark < 50);
-console.log("Failed Students:", failedStudents);
+if (attendance >= 75) {
+    console.log("Eligible");
+} else {
+    console.log("Not Eligible");
+}
 
-let gradeList = students.map(student => {
-    let grade;
+// ======================================
+// Task 9: Bus Ticket Booking
+// ======================================
 
-    if (student.mark >= 90) {
-        grade = "A";
-    } else if (student.mark >= 70) {
-        grade = "B";
-    } else if (student.mark >= 50) {
-        grade = "C";
+let ticketPrice = 500;
+let tickets = 4;
+
+let totalAmount = ticketPrice * tickets;
+let gst = totalAmount * 0.05;
+let finalAmount = totalAmount + gst;
+
+console.log("Total Amount:", totalAmount);
+console.log("GST:", gst);
+console.log("Final Amount:", finalAmount);
+
+// ======================================
+// Task 10: Restaurant Bill
+// ======================================
+
+let foodCost = 2500;
+let finalBill;
+
+if (foodCost > 2000) {
+    finalBill = foodCost - (foodCost * 0.10);
+} else {
+    finalBill = foodCost;
+}
+
+console.log("Final Bill:", finalBill);
+
+// ======================================
+// Task 11: Police Recruitment
+// ======================================
+
+let policeAge = 22;
+let height = 170;
+let weight = 60;
+
+if (policeAge >= 18) {
+    if (height >= 160) {
+        if (weight >= 55) {
+            console.log("Selected");
+        } else {
+            console.log("Rejected: Weight Less Than 55");
+        }
     } else {
-        grade = "F";
+        console.log("Rejected: Height Less Than 160");
     }
+} else {
+    console.log("Rejected: Age Less Than 18");
+}
 
-    return {
-        name: student.name,
-        grade: grade
-    };
-});
+// ======================================
+// Task 12: Student Result
+// ======================================
 
-console.log("Grade List:", gradeList);
+let m1 = 90;
+let m2 = 85;
+let m3 = 80;
+let m4 = 75;
+let m5 = 95;
 
-// =======================================
-// Task 13: Hospital Patient Management
-// =======================================
+let total = m1 + m2 + m3 + m4 + m5;
+let percentage = total / 5;
 
-console.log("\nTask 13");
+console.log("Total:", total);
+console.log("Percentage:", percentage);
 
-let patients = [
-    { id: 1, name: "Ravi", status: "Critical" },
-    { id: 2, name: "Kiran", status: "Normal" },
-    { id: 3, name: "Madhu", status: "Critical" }
-];
+if (percentage >= 90) {
+    console.log("Grade A+");
+} else if (percentage >= 80) {
+    console.log("Grade A");
+} else if (percentage >= 70) {
+    console.log("Grade B");
+} else if (percentage >= 60) {
+    console.log("Grade C");
+} else {
+    console.log("Fail");
+}
 
-let criticalPatients = patients.filter(
-    patient => patient.status === "Critical"
-);
+// ======================================
+// Task 13: Employee Shift Finder
+// ======================================
 
-console.log("Critical Patients:", criticalPatients);
+let time = 15;
 
-let patientById = patients.find(
-    patient => patient.id === 2
-);
+if (time >= 6 && time < 14) {
+    console.log("Morning Shift");
+} else if (time >= 14 && time < 22) {
+    console.log("Afternoon Shift");
+} else {
+    console.log("Night Shift");
+}
 
-console.log("Patient ID 2:", patientById);
+// ======================================
+// Task 14: Loan Eligibility
+// ======================================
 
-console.log("Total Patients:", patients.length);
+let loanAge = 25;
+let loanSalary = 30000;
+let experience = 3;
 
-// =======================================
-// Task 14: Inventory Management System
-// =======================================
+if (loanAge >= 21 && loanSalary >= 25000 && experience >= 2) {
+    console.log("Eligible");
+} else {
+    console.log("Not Eligible");
+}
 
-console.log("\nTask 14");
+// ======================================
+// Task 15: Cab Fare Calculator
+// ======================================
 
-let inventory1 = [
-    { id: 1, product: "Mobile", price: 20000 }
-];
+let distance = 10;
+let fare;
 
-let inventory2 = [
-    { id: 2, product: "Laptop", price: 50000 }
-];
+if (distance <= 5) {
+    fare = distance * 20;
+} else {
+    fare = (5 * 20) + ((distance - 5) * 15);
+}
 
-let mergedInventory = [...inventory1, ...inventory2];
+console.log("Cab Fare:", fare);
 
-console.log("Merged Inventory:", mergedInventory);
+// ======================================
+// Task 16: Multiplication Table Generator
+// ======================================
 
-let { id, product, price } = mergedInventory[0];
+let number = 5;
 
-console.log("Destructured Product:");
-console.log(id, product, price);
+for (let i = 1; i <= 10; i++) {
+    console.log(`${number} x ${i} = ${number * i}`);
+}
 
-let updatedInventory = [
-    ...mergedInventory,
-    { id: 3, product: "Headphone", price: 2000 }
-];
+// ======================================
+// Task 17: Password Checker
+// ======================================
 
-console.log("Updated Inventory:", updatedInventory);
+let passwordLength = 8;
 
-// =======================================
-// Task 15: WhatsApp Group Management
-// =======================================
+if (passwordLength < 6) {
+    console.log("Weak");
+} else if (passwordLength <= 10) {
+    console.log("Medium");
+} else {
+    console.log("Strong");
+}
 
-console.log("\nTask 15");
+// ======================================
+// Task 18: Company Bonus System
+// ======================================
 
-let groupMembers = ["Rahul", "Kavin", "John"];
+let empSalary = 40000;
+let exp = 6;
+let bonus;
 
-groupMembers.push("Madhu");
-console.log("After Push:", groupMembers);
+if (exp <= 2) {
+    bonus = empSalary * 0.05;
+} else if (exp <= 5) {
+    bonus = empSalary * 0.10;
+} else {
+    bonus = empSalary * 0.20;
+}
 
-groupMembers.pop();
-console.log("After Pop:", groupMembers);
+console.log("Bonus:", bonus);
 
-groupMembers.unshift("Ravi");
-console.log("After Unshift:", groupMembers);
+// ======================================
+// Task 19: Countdown Timer
+// ======================================
 
-groupMembers.shift();
-console.log("After Shift:", groupMembers);
+let count = 10;
 
-groupMembers.splice(1, 0, "Ajay");
+while (count >= 1) {
+    console.log(count);
+    count--;
+}
 
-console.log("Final Group List:", groupMembers);
+console.log("Happy New Year");
+
+// ======================================
+// Task 20: Interview Selection System
+// ======================================
+
+let degreeCompleted = true;
+let communication = "Good";
+let technicalScore = 80;
+
+if (degreeCompleted) {
+    if (communication === "Good") {
+        if (technicalScore >= 70) {
+            console.log("Selected");
+        } else {
+            console.log("Rejected: Technical Score Below 70");
+        }
+    } else {
+        console.log("Rejected: Communication Not Good");
+    }
+} else {
+    console.log("Rejected: Degree Not Completed");
+}
